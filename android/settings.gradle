@@ -1,0 +1,21 @@
+pluginManagement { includeBuild("../node_modules/@react-native/gradle-plugin") }
+plugins { id("com.facebook.react.settings") }
+extensions.configure(com.facebook.react.ReactSettingsExtension){ ex -> ex.autolinkLibrariesFromCommand() }
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_PROJECT)
+    repositories {
+        google()
+        mavenCentral()
+        // JitPack – required by react-native-image-crop-picker (ucrop)
+        maven { url = uri("https://jitpack.io") }
+        // AsyncStorage v3 ships its shared_storage artifact in a local Maven repo
+        maven {
+            url = uri("${rootProject.projectDir}/../node_modules/@react-native-async-storage/async-storage/android/local_repo")
+        }
+    }
+}
+
+rootProject.name = 'read_text'
+include ':app'
+includeBuild('../node_modules/@react-native/gradle-plugin')
